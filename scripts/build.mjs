@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(projectRoot, "source");
-const templatePath = path.join(sourceDir, "index-modular.html");
-const cssPath = path.join(sourceDir, "v1.css");
-const jsPath = path.join(sourceDir, "v1.js");
+const templatePath = path.join(sourceDir, "scrapbook-mock.html");
 const outputPath = path.join(sourceDir, "index.html");
 const distDir = path.join(projectRoot, "dist");
 const memoriesDir = path.join(projectRoot, "memories");
@@ -19,27 +17,7 @@ const productionAssets = [
   "app-icon-512.png"
 ];
 
-const [template, css, javascript] = await Promise.all([
-  readFile(templatePath, "utf8"),
-  readFile(cssPath, "utf8"),
-  readFile(jsPath, "utf8")
-]);
-
-if (css.includes("</style>")) throw new Error("v1.css contains a closing style tag");
-if (javascript.includes("</script>")) throw new Error("v1.js contains a closing script tag");
-
-const stylesheetTag = '  <link rel="stylesheet" href="v1.css">';
-const scriptTag = '  <script src="v1.js"></script>';
-if (!template.includes(stylesheetTag) || !template.includes(scriptTag)) {
-  throw new Error("index-modular.html is missing the expected CSS or JavaScript marker");
-}
-
-const output = template
-  .replace(
-    stylesheetTag,
-    `  <!-- Generated from index-modular.html + v1.css + v1.js. Do not edit directly. -->\n  <style>\n${css.trimEnd()}\n  </style>`
-  )
-  .replace(scriptTag, `  <script>\n${javascript.trimEnd()}\n  </script>`);
+const output = await readFile(templatePath, "utf8");
 
 const mediaTypes = new Map([
   [".avif", "image/avif"], [".gif", "image/gif"], [".jpeg", "image/jpeg"],
@@ -70,8 +48,19 @@ async function buildMemories() {
         if (!type) continue;
         const basename = file.name.slice(0, -extension.length);
         const caption = (await readFile(path.join(monthDir, `${basename}.txt`), "utf8").catch(() => "")).trim();
+        const fullDate = basename.match(/^(\d{4})-(\d{2})-(\d{2})(?:[-_ ]|$)/);
+        const dayPrefix = basename.match(/^(\d{1,2})(?:[-_ ]|$)/);
+        const parsedDay = fullDate && fullDate[1] === yearEntry.name && fullDate[2] === monthEntry.name
+          ? Number(fullDate[3])
+          : dayPrefix ? Number(dayPrefix[1]) : 1;
+        const daysInMonth = new Date(Number(yearEntry.name), Number(monthEntry.name), 0).getDate();
+        const day = parsedDay >= 1 && parsedDay <= daysInMonth ? parsedDay : 1;
+        const title = basename
+          .replace(/^(?:\d{4}-\d{2}-\d{2}|\d{1,2})[-_ ]*/, "")
+          .replace(/[-_]+/g, " ")
+          .trim() || `Memory ${day}`;
         const relative = path.posix.join("memories", yearEntry.name, monthEntry.name, file.name);
-        items.push({ name: file.name, type, url: relative, caption });
+        items.push({ name: file.name, type, url: relative, caption, day, title });
         mediaFiles.push({ source: path.join(monthDir, file.name), relative });
       }
       if (note || items.length) months[key] = { note, items };

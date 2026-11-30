@@ -1,7 +1,7 @@
 {
-  "name": "Our Diary",
-  "short_name": "Our Diary",
-  "description": "A private memory diary for two people.",
+  "name": "Our Gallery",
+  "short_name": "Our Gallery",
+  "description": "우리의 사진과 동영상을 담은 스크랩북 갤러리.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

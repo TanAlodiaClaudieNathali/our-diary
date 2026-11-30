@@ -279,7 +279,7 @@ Cloudflare R2 is the initial storage provider for original media and exports. It
 
 ## Offline first version
 
-The functional local application is the self-contained `source/index.html`. Its CSS and JavaScript are embedded so the UI and interactions work without a backend or internet connection. The editable source files are `source/index-modular.html`, `source/v1.css`, and `source/v1.js`; `npm run build` combines them into `source/index.html`.
+The production gallery is generated as the self-contained `source/index.html`. Its editable source is `source/scrapbook-mock.html`; `npm run build` copies it into `source/index.html`, generates the media manifest, and prepares `dist/` for GitHub Pages.
 
 ### Open as a local HTML file
 

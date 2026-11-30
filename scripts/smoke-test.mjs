@@ -6,47 +6,44 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const sourceDir = path.join(projectRoot, "source");
 const distDir = path.join(projectRoot, "dist");
 const readSource = name => readFile(path.join(sourceDir, name), "utf8");
-const [html, javascript, manifestText, serviceWorker] = await Promise.all([
-  readSource("index-modular.html"),
-  readSource("v1.js"),
+const [html, manifestText, serviceWorker] = await Promise.all([
+  readSource("scrapbook-mock.html"),
   readSource("manifest.webmanifest"),
   readSource("service-worker.js")
 ]);
 const manifest = JSON.parse(manifestText);
+const inlineScript = html.match(/<script>([\s\S]*?)<\/script>/);
+if (!inlineScript) throw new Error("Missing scrapbook JavaScript");
+new Function(inlineScript[1]);
 
 const requiredIds = [
-  "app",
-  "entry-form",
-  "scrapbook-cover",
-  "scrapbook-months",
-  "month-media-dialog",
-  "home-entries",
-  "diary-entries",
-  "calendar-grid",
-  "gallery-grid",
-  "trash-dialog",
-  "export-dialog"
+  "cover-screen",
+  "open-book",
+  "cover-total",
+  "library-screen",
+  "together-days",
+  "gallery-year",
+  "months",
+  "month-dialog",
+  "date-grid",
+  "all-media",
+  "day-memories"
 ];
 for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing required UI element #${id}`);
 }
 
 const requiredBehaviors = [
-  "indexedDB.open",
-  "function submitEntry",
-  "function renderScrapbookMonths",
-  "function openScrapbookMonth",
-  "function loadStaticScrapbook",
-  "function defaultProfile",
-  "function exportComplete",
-  "function prepareBackup",
-  "function restoreBackup",
-  "function importBackup",
-  "function renderTrash",
-  "navigator.serviceWorker.register"
+  "function renderMonths",
+  "function renderCalendar",
+  "const memoryCards=",
+  "fetch(\"memories-manifest.json\")",
+  "navigator.serviceWorker.register",
+  "data-month=",
+  "data-day="
 ];
 for (const marker of requiredBehaviors) {
-  if (!javascript.includes(marker)) throw new Error(`Missing behavior marker: ${marker}`);
+  if (!html.includes(marker)) throw new Error(`Missing behavior marker: ${marker}`);
 }
 
 if (manifest.start_url !== "./index.html" || manifest.display !== "standalone") throw new Error("PWA manifest must use the built entry point in standalone mode");
