@@ -1,7 +1,8 @@
-const CACHE_NAME = "our-diary-memories-shell-v5";
+const CACHE_NAME = "our-diary-scrapbook-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./memories-manifest.json",
   "./manifest.webmanifest",
   "./app-icon.svg",
   "./app-icon-180.png",

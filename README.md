@@ -300,6 +300,11 @@ Browser storage for a `file://` page is browser- and file-location-specific. Kee
 
 The installed PWA still stores entries and photographs in that device's browser storage. Installing the same URL on another device creates a separate empty local diary until a synchronized backend is added.
 
+The scrapbook home can also include repository-managed media from `memories/YYYY/MM`.
+`month.txt` supplies the month's introduction and a text file matching a media
+basename supplies its caption. The build generates a static manifest and copies the
+media into the GitHub Pages package; detailed rules are in `memories/README.md`.
+
 ### GitHub Pages hosting
 
 The repository includes `.github/workflows/pages.yml`. Every push to `main` runs the tests, builds `dist/`, and deploys it with GitHub Pages. One-time repository creation, Pages activation, update, and phone-installation instructions are in [GITHUB_PAGES.md](GITHUB_PAGES.md).

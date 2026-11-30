@@ -55,6 +55,23 @@ git push
 
 Every push to `main` runs the tests, rebuilds `dist/`, and deploys the new version.
 
+## Adding monthly scrapbook media
+
+Add files under `memories/YYYY/MM`. For example:
+
+```text
+memories/2026/11/month.txt
+memories/2026/11/seoul-trip.jpg
+memories/2026/11/seoul-trip.txt
+memories/2026/11/sunset.mp4
+memories/2026/11/sunset.txt
+```
+
+`month.txt` introduces the whole month. A text file matching a photo or video name
+becomes that item's caption. Run `npm test`, commit, and push; GitHub Actions builds
+the directory into the monthly scrapbook automatically. See `memories/README.md` for
+the supported media formats.
+
 ## Installing on a phone
 
 - Android: open the Pages URL in the browser and use **Install app** or

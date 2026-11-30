@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceDir = path.join(projectRoot, "source");
+const distDir = path.join(projectRoot, "dist");
 const readSource = name => readFile(path.join(sourceDir, name), "utf8");
 const [html, javascript, manifestText, serviceWorker] = await Promise.all([
   readSource("index-modular.html"),
@@ -17,6 +18,9 @@ const requiredIds = [
   "setup-form",
   "app",
   "entry-form",
+  "scrapbook-cover",
+  "scrapbook-months",
+  "month-media-dialog",
   "home-entries",
   "diary-entries",
   "calendar-grid",
@@ -31,6 +35,9 @@ for (const id of requiredIds) {
 const requiredBehaviors = [
   "indexedDB.open",
   "function submitEntry",
+  "function renderScrapbookMonths",
+  "function openScrapbookMonth",
+  "function loadStaticScrapbook",
   "function exportComplete",
   "function prepareBackup",
   "function restoreBackup",
@@ -49,6 +56,6 @@ for (const size of ["192x192", "512x512"]) {
 const shellMatch = serviceWorker.match(/const APP_SHELL = \[([\s\S]*?)\];/);
 if (!shellMatch) throw new Error("Could not find service worker application shell");
 const shellFiles = [...shellMatch[1].matchAll(/"\.\/(.*?)"/g)].map(match => match[1]).filter(Boolean);
-for (const file of shellFiles) await access(path.join(sourceDir, file));
+for (const file of shellFiles) await access(path.join(sourceDir, file)).catch(() => access(path.join(distDir, file)));
 
 console.log(`Smoke checks passed (${requiredIds.length} UI elements, ${requiredBehaviors.length} behaviors)`);
