@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a65d67">
+  <title>Our Diary — Interactive Mock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-topline">
+        <span class="eyebrow">A private place for two</span>
+        <select id="welcome-language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+          <option value="id">Bahasa Indonesia</option>
+        </select>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">♡</div>
+      <h1 id="welcome-title">Our Diary</h1>
+      <p class="welcome-copy">Two voices, one beautiful timeline. Keep the words, photographs, and places that make your story yours.</p>
+      <div class="welcome-preview" aria-hidden="true">
+        <div class="mini-photo photo-one"></div>
+        <div class="mini-note"><span>OCTOBER 2026</span><strong>Our quiet adventures</strong><em>Seoul · 12 memories</em></div>
+        <div class="mini-photo photo-two"></div>
+      </div>
+      <button class="google-button" id="mock-login"><span class="google-g">G</span> Continue with Google</button>
+      <div class="welcome-trust"><span>Private by default</span><span>Individual authorship</span><span>Originals preserved</span></div>
+      <p class="mock-note">Interactive visual mock — no account or data is created.</p>
+    </div>
+  </section>
+
+  <section class="onboarding is-hidden" id="onboarding" aria-labelledby="onboarding-title">
+    <div class="onboarding-card">
+      <header class="onboarding-header">
+        <button class="back-button" id="onboarding-back">←</button>
+        <div><span class="eyebrow">Offline setup preview</span><h1 id="onboarding-title">Begin your story</h1></div>
+        <span class="step-label" id="step-label">1 of 3</span>
+      </header>
+
+      <div class="onboarding-step active" data-step="choice">
+        <p class="step-intro">This simulates how two personal accounts become one private diary. Nothing is created or sent.</p>
+        <div class="setup-choices">
+          <button class="setup-choice" id="choose-create"><span class="choice-art">＋</span><strong>Create a new diary</strong><small>Start your diary and invite your partner afterward.</small><i>→</i></button>
+          <button class="setup-choice" id="choose-join"><span class="choice-art">♡</span><strong>Join a partner’s diary</strong><small>Preview joining with an invitation code.</small><i>→</i></button>
+        </div>
+      </div>
+
+      <div class="onboarding-step" data-step="create">
+        <div class="setup-form">
+          <label><span>Diary name</span><input id="setup-diary-name" value="Our Diary"></label>
+          <label><span>Relationship start date <em>optional</em></span><input type="date" value="2024-05-18"></label>
+          <span class="field-label">Default monthly style</span>
+          <div class="setup-themes"><button class="active"><i class="rose-swatch"></i>Rose paper</button><button><i class="green-swatch"></i>Botanical</button><button><i class="blue-swatch"></i>Midnight</button></div>
+          <button class="primary-button setup-primary" id="create-diary-next">Create mock diary</button>
+        </div>
+      </div>
+
+      <div class="onboarding-step" data-step="invite">
+        <div class="invite-success"><span class="success-mark">♡</span><h2>Your diary is ready</h2><p>Send one private invitation to the person joining you.</p></div>
+        <div class="pair-code"><small>MOCK PAIRING CODE</small><strong>LOVE-4821</strong><span>Preview only · not valid anywhere</span></div>
+        <div class="invite-actions"><button class="soft-button" id="copy-code">Copy mock code</button><button class="soft-button" id="preview-partner">Preview partner acceptance</button></div>
+        <button class="primary-button setup-primary" id="enter-diary">Enter diary mock</button>
+      </div>
+
+      <div class="onboarding-step" data-step="join">
+        <div class="setup-form">
+          <label><span>Invitation code</span><input value="LOVE-4821" maxlength="9"></label>
+          <div class="join-preview"><div class="avatar avatar-partner large">M</div><div><small>Minho invited you to</small><h2>Our Diary</h2><p>You will both read published memories. Each author edits only their own entries.</p></div></div>
+          <button class="primary-button setup-primary" id="accept-invite">Accept mock invitation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell is-hidden" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-screen-link="home" aria-label="Our Diary home"><span>♡</span><strong>Our Diary</strong></a>
+      <nav class="side-nav" aria-label="Primary">
+        <button class="nav-item active" data-screen-link="home"><span>⌂</span><b data-i18n="home">Home</b></button>
+        <button class="nav-item" data-screen-link="diary"><span>▤</span><b data-i18n="diary">Diary</b></button>
+        <button class="nav-item" data-screen-link="calendar"><span>□</span><b data-i18n="calendar">Calendar</b></button>
+        <button class="nav-item" data-screen-link="gallery"><span>▧</span><b data-i18n="gallery">Gallery</b></button>
+      </nav>
+      <button class="new-entry side-create" data-open-modal="entry"><span>＋</span><b data-i18n="newMemory">New memory</b></button>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-screen-link="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>
+        <div class="profile-chip"><div class="avatar avatar-me">Y</div><div><strong>Yuna</strong><small>yuna@example.com</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-brand" data-screen-link="home"><span>♡</span> Our Diary</button>
+        <div class="topbar-actions">
+          <button class="icon-button" id="search-button" aria-label="Search">⌕</button>
+          <button class="icon-button notification" aria-label="Notifications">♢</button>
+          <div class="avatar avatar-me">Y</div>
+        </div>
+      </header>
+
+      <section class="screen active" id="screen-home" data-screen="home">
+        <div class="screen-heading">
+          <div><span class="eyebrow" data-i18n="welcomeBack">Welcome back, Yuna</span><h2 data-i18n="storyGrows">Your story keeps growing.</h2></div>
+          <button class="soft-button" data-open-modal="theme">✦ <span data-i18n="customize">Customize month</span></button>
+        </div>
+
+        <article class="month-hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">OCTOBER · 2026</span>
+            <h3>Our quiet adventures</h3>
+            <p>Little walks, long conversations, and the ordinary days we never want to forget.</p>
+            <div class="hero-meta"><span>12 memories</span><span>28 photos</span><span>2 voices</span></div>
+            <button class="ink-button" data-screen-link="diary" data-i18n="openChapter">Open this chapter</button>
+          </div>
+          <div class="hero-collage" aria-label="Decorative memory collage">
+            <div class="tape tape-one"></div><div class="tape tape-two"></div>
+            <div class="polaroid polaroid-one"><div class="memory-image sunset"></div><span>October 7</span></div>
+            <div class="polaroid polaroid-two"><div class="memory-image cafe"></div><span>just us ♡</span></div>
+            <div class="pressed-flower">❀</div>
+          </div>
+        </article>
+
+        <div class="filter-row" role="tablist" aria-label="Author filter">
+          <button class="filter-pill active" data-author="all" data-i18n="combined">Combined</button>
+          <button class="filter-pill" data-author="me" data-i18n="mine">Mine</button>
+          <button class="filter-pill" data-author="partner" data-i18n="partner">Partner</button>
+        </div>
+
+        <section class="content-section draft-section">
+          <div class="section-title"><div><span class="eyebrow" data-i18n="privateDraft">Private draft</span><h3 data-i18n="continueWriting">Continue writing</h3></div><span class="save-state">● Saved locally</span></div>
+          <button class="draft-card" data-open-modal="entry">
+            <span class="date-tile"><b>09</b><small>OCT</small></span>
+            <span><strong>A small thing I loved today…</strong><small>The way he remembered exactly how I take my coffee.</small></span>
+            <span class="arrow">→</span>
+          </button>
+        </section>
+
+        <section class="content-section">
+          <div class="section-title"><div><span class="eyebrow" data-i18n="thisMonth">This month</span><h3 data-i18n="recentMemories">Recent memories</h3></div><button class="text-button" data-screen-link="diary" data-i18n="viewAll">View all</button></div>
+          <div class="memory-grid" id="home-memory-grid"></div>
+        </section>
+
+        <section class="quote-card">
+          <span>“</span><p>There are years that ask questions and years that answer.</p><small>— Zora Neale Hurston</small>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-diary" data-screen="diary">
+        <div class="screen-heading diary-heading">
+          <div><span class="eyebrow" data-i18n="ourChapters">Our chapters</span><h2><button class="year-step" data-year-step="-1">‹</button> <span id="library-year">2026</span> <button class="year-step" data-year-step="1">›</button></h2></div>
+          <div class="heading-actions"><button class="soft-button" id="diary-filter">☷ <span data-i18n="filters">Filters</span></button><button class="soft-button" data-open-modal="export">⇩ <span data-i18n="export">Export</span></button></div>
+        </div>
+        <div class="filter-row">
+          <button class="filter-pill active" data-author="all" data-i18n="combined">Combined</button>
+          <button class="filter-pill" data-author="me" data-i18n="mine">Mine</button>
+          <button class="filter-pill" data-author="partner" data-i18n="partner">Partner</button>
+        </div>
+        <div class="month-library" id="month-library"></div>
+      </section>
+
+      <section class="screen" id="screen-month" data-screen="month">
+        <button class="chapter-back" data-screen-link="diary">← <span data-i18n="allChapters">All chapters</span></button>
+        <article class="chapter-cover">
+          <div class="chapter-cover-copy"><span>OCTOBER · 2026</span><h2 id="chapter-display-title">Our quiet adventures</h2><p>Little walks, long conversations, and the ordinary days we never want to forget.</p><div><b>12 memories</b><b>28 photos</b><b>2 voices</b></div></div>
+          <div class="chapter-stamp"><small>CHAPTER</small><strong>10</strong><span>Y + M</span></div>
+        </article>
+        <div class="chapter-toolbar">
+          <div class="filter-row chapter-author-filters"><button class="filter-pill active" data-author="all" data-i18n="combined">Combined</button><button class="filter-pill" data-author="me" data-i18n="mine">Mine</button><button class="filter-pill" data-author="partner" data-i18n="partner">Partner</button></div>
+          <div class="heading-actions"><button class="soft-button" data-open-modal="theme">✦ <span data-i18n="customize">Customize month</span></button><button class="soft-button" data-open-modal="export">⇩ <span data-i18n="export">Export</span></button></div>
+        </div>
+        <div class="view-switcher" role="tablist"><button class="active" data-month-view="diary">Diary</button><button data-month-view="timeline">Timeline</button><button data-month-view="calendar">Calendar</button><button data-month-view="gallery">Gallery</button></div>
+        <div class="month-view active" data-month-panel="diary"><div class="diary-pages" id="chapter-diary-pages"></div></div>
+        <div class="month-view" data-month-panel="timeline"><div class="chapter-timeline" id="chapter-timeline"></div></div>
+        <div class="month-view" data-month-panel="calendar"><div class="mini-calendar-note"><span>October 7</span><strong>Two separate memories, one shared day.</strong><button data-screen-link="calendar">Open full calendar →</button></div></div>
+        <div class="month-view" data-month-panel="gallery"><div class="gallery-grid" id="chapter-gallery"></div></div>
+      </section>
+
+      <section class="screen" id="screen-calendar" data-screen="calendar">
+        <div class="screen-heading"><div><span class="eyebrow" data-i18n="lookBack">Look back by date</span><h2 data-i18n="calendar">Calendar</h2></div><button class="soft-button">☷ <span data-i18n="filters">Filters</span></button></div>
+        <div class="calendar-layout">
+          <div class="calendar-card">
+            <div class="calendar-month"><button>‹</button><h3>October 2026</h3><button>›</button></div>
+            <div class="weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+            <div class="days" id="calendar-days"></div>
+          </div>
+          <aside class="day-memories"><span class="eyebrow">October 7</span><h3>Two memories</h3><div id="day-memory-list"></div></aside>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-gallery" data-screen="gallery">
+        <div class="screen-heading"><div><span class="eyebrow" data-i18n="photoStory">Our story in pictures</span><h2 data-i18n="gallery">Gallery</h2></div><button class="soft-button">☷ <span data-i18n="filters">Filters</span></button></div>
+        <div class="filter-row"><button class="filter-pill active" data-author="all" data-i18n="combined">Combined</button><button class="filter-pill" data-author="me" data-i18n="mine">Mine</button><button class="filter-pill" data-author="partner" data-i18n="partner">Partner</button></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <section class="screen" id="screen-settings" data-screen="settings">
+        <div class="screen-heading"><div><span class="eyebrow" data-i18n="makeYours">Make it yours</span><h2 data-i18n="settings">Settings</h2></div></div>
+        <div class="settings-layout">
+          <section class="settings-card profile-settings"><div class="avatar avatar-me large">Y</div><div><h3>Yuna</h3><p>yuna@example.com</p></div><button class="soft-button" data-i18n="editProfile">Edit profile</button></section>
+          <section class="settings-card"><span class="settings-icon">文</span><div><h3 data-i18n="language">Language</h3><p data-i18n="languageHelp">Choose the language used by the interface.</p></div><select id="app-language"><option value="en">English</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option></select></section>
+          <section class="settings-card"><span class="settings-icon">♡</span><div><h3 data-i18n="sharedDiary">Shared diary</h3><p>Our Diary · Yuna & Minho</p></div><button class="chevron">›</button></section>
+          <section class="settings-card storage-card"><span class="settings-icon">◫</span><div class="grow"><h3 data-i18n="storage">Storage</h3><div class="storage-line"><span>3.2 GB used</span><span>10 GB</span></div><div class="storage-bar"><i></i></div><p>Cloudflare R2 · Connected</p></div><button class="chevron">›</button></section>
+          <section class="settings-card"><span class="settings-icon">⇩</span><div><h3 data-i18n="exportsBackups">Exports & backups</h3><p data-i18n="downloadCopy">Download a complete copy at any time.</p></div><button class="soft-button" data-open-modal="export" data-i18n="export">Export</button></section>
+          <section class="settings-card"><span class="settings-icon">♢</span><div><h3 data-i18n="privacy">Security & privacy</h3><p data-i18n="privacyHelp">Sessions, permissions, and data controls.</p></div><button class="chevron">›</button></section>
+          <button class="restart-mock" id="restart-mock">Restart welcome mock</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile primary">
+      <button class="active" data-screen-link="home"><span>⌂</span><b data-i18n="home">Home</b></button>
+      <button data-screen-link="diary"><span>▤</span><b data-i18n="diary">Diary</b></button>
+      <button class="mobile-create" data-open-modal="entry"><span>＋</span></button>
+      <button data-screen-link="calendar"><span>□</span><b data-i18n="calendar">Calendar</b></button>
+      <button data-screen-link="settings"><span>⚙</span><b data-i18n="settings">Settings</b></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" id="modal-entry" data-modal="entry" aria-labelledby="entry-title" hidden>
+      <header><div><span class="eyebrow" data-i18n="privateUntil">Private until published</span><h2 id="entry-title" data-i18n="newMemory">New memory</h2></div><button class="close-modal" aria-label="Close">×</button></header>
+      <div class="author-line"><div class="avatar avatar-me">Y</div><span><small data-i18n="writingAs">Writing as</small><strong>Yuna</strong></span><span class="saved-indicator">● <span data-i18n="saved">Saved</span></span></div>
+      <form id="entry-form">
+        <label><span data-i18n="title">Title</span><input id="memory-title" required placeholder="A moment worth keeping"></label>
+        <div class="form-row"><label><span data-i18n="date">Date</span><input type="date" value="2026-10-07"></label><label><span data-i18n="timeOptional">Time (optional)</span><input type="time" value="19:20"></label></div>
+        <label><span data-i18n="story">Tell the story</span><textarea id="memory-body" rows="6" placeholder="What happened? What do you want to remember?"></textarea></label>
+        <div class="attachment-row"><button type="button" id="mock-photo">▧ <span data-i18n="photos">Photos</span></button><button type="button" id="mock-location">⌖ <span data-i18n="location">Location</span></button><button type="button">☺ <span data-i18n="mood">Mood</span></button><button type="button"># <span data-i18n="tags">Tags</span></button></div>
+        <div class="mock-attachments" id="mock-attachments"></div>
+        <label class="favorite-check"><input type="checkbox"> <span>☆</span> <b data-i18n="favorite">Mark as favorite</b></label>
+        <footer><button type="button" class="soft-button close-modal" data-i18n="saveDraft">Save draft</button><button type="submit" class="primary-button" data-i18n="publish">Publish memory</button></footer>
+      </form>
+    </section>
+
+    <section class="modal" id="modal-theme" data-modal="theme" aria-labelledby="theme-title" hidden>
+      <header><div><span class="eyebrow">October 2026</span><h2 id="theme-title" data-i18n="customizeChapter">Customize chapter</h2></div><button class="close-modal">×</button></header>
+      <div class="theme-preview"><span>OCTOBER · 2026</span><strong id="theme-preview-title">Our quiet adventures</strong><small>A chapter by Yuna & Minho</small></div>
+      <label><span data-i18n="chapterTitle">Chapter title</span><input id="chapter-title-input" value="Our quiet adventures"></label>
+      <span class="field-label" data-i18n="chooseTheme">Choose a theme</span>
+      <div class="theme-grid"><button class="theme-choice active" data-theme="rose"><i></i><b>Rose paper</b></button><button class="theme-choice" data-theme="botanical"><i></i><b>Botanical</b></button><button class="theme-choice" data-theme="midnight"><i></i><b>Midnight</b></button><button class="theme-choice" data-theme="amber"><i></i><b>Autumn amber</b></button></div>
+      <footer><button class="soft-button close-modal" data-i18n="cancel">Cancel</button><button class="primary-button" id="save-theme" data-i18n="saveChanges">Save changes</button></footer>
+    </section>
+
+    <section class="modal compact" id="modal-export" data-modal="export" aria-labelledby="export-title" hidden>
+      <header><div><span class="eyebrow" data-i18n="keepCopy">Keep your own copy</span><h2 id="export-title" data-i18n="exportDiary">Export diary</h2></div><button class="close-modal">×</button></header>
+      <span class="field-label" data-i18n="scope">Scope</span>
+      <div class="choice-row"><button class="choice-chip">October</button><button class="choice-chip active">2026</button><button class="choice-chip">Entire diary</button></div>
+      <span class="field-label" data-i18n="format">Format</span>
+      <div class="export-options"><button><span>▤</span><b data-i18n="designedPdf">Designed PDF</b><small>Colors, layouts, text & photos</small></button><button><span>▧</span><b data-i18n="picturesOnly">Pictures only</b><small>Original-quality ZIP</small></button><button><span>≡</span><b data-i18n="entriesOnly">Entries only</b><small>PDF, Markdown, or JSON</small></button><button class="selected"><span>◇</span><b data-i18n="everything">Everything</b><small>Complete restore archive</small></button></div>
+      <div class="export-estimate"><span>Estimated size</span><strong>1.8 GB</strong></div>
+      <footer><button class="soft-button close-modal" data-i18n="cancel">Cancel</button><button class="primary-button" id="prepare-export" data-i18n="prepareExport">Prepare export</button></footer>
+    </section>
+
+    <section class="modal memory-detail-modal" id="modal-memory" data-modal="memory" aria-labelledby="detail-title" hidden>
+      <header><div><span class="eyebrow" id="detail-date">October 7</span><h2 id="detail-title">The walk after dinner</h2></div><button class="close-modal">×</button></header>
+      <div class="detail-author"><div class="avatar avatar-me" id="detail-avatar">Y</div><div><strong id="detail-author">Yuna</strong><small id="detail-location">⌖ Seoul Forest · 19:20</small></div></div>
+      <div class="detail-photo sunset" id="detail-photo"></div>
+      <p class="detail-body" id="detail-body">We stayed outside longer than we planned, talking about everything and nothing.</p>
+      <div class="detail-tags"><span># date-night</span><span>☺ peaceful</span><span>☆ favorite</span></div>
+      <footer><button class="soft-button" id="mock-download">⇩ Download mock</button><button class="primary-button close-modal">Done</button></footer>
+    </section>
+
+    <section class="modal compact action-panel" id="modal-panel" data-modal="panel" aria-labelledby="panel-title" hidden>
+      <header><div><span class="eyebrow" id="panel-kicker">Offline interactive preview</span><h2 id="panel-title">Panel</h2></div><button class="close-modal">×</button></header>
+      <div id="panel-content"></div>
+      <footer><button class="primary-button close-modal">Done</button></footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

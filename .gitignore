@@ -1,0 +1,6 @@
+outputs/
+dist/
+.git-data/
+.sites-checkout/
+*.log
+.DS_Store

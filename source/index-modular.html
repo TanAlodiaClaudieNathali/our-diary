@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4ede3">
+  <meta name="description" content="A private offline diary for two people">
+  <meta name="application-name" content="Our Diary">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Our Diary">
+  <title>Our Diary</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="app-icon-180.png">
+  <link rel="stylesheet" href="v1.css">
+  <style>@media(max-width:680px){.year-library{padding:14px}.library-head{align-items:flex-start;gap:8px}.library-head small{display:none}.month-library{grid-template-columns:repeat(2,minmax(0,1fr))}.month-card{min-height:116px;padding:12px}}</style>
+  <style>.status.published{background:#dcebdd;color:#35633b}.status.draft{background:#f2e4c8;color:#815f25}.visibility-note{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px}.visibility-note b{white-space:nowrap}.visibility-note span{font-size:.76rem}.visibility-note.draft{background:#fff5dd;color:#755518}.visibility-note.published{background:#e3f1e4;color:#315d37}</style>
+  <style>.photo-order{position:absolute;left:6px;top:6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#241d1bcc;color:#fff;font-size:.68rem}.photo-controls{position:absolute;right:5px;top:5px;display:flex;gap:3px}.photo-preview .photo-controls button{position:static;width:25px;height:25px;padding:0}.filter-panel{grid-template-columns:repeat(4,minmax(105px,1fr))}.export-scope{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}</style>
+  <style>.setting-card .button-row{margin-top:16px}.setting-card .button-row+#pin-status{margin-top:14px}.setting-card #save-pin,.setting-card #remove-pin{min-height:42px}</style>
+</head>
+<body>
+  <section class="setup" id="setup">
+    <form class="setup-card" id="setup-form">
+      <span class="eyebrow" data-i18n="offlineEdition">Offline review edition</span>
+      <div class="brand-mark">♡</div>
+      <h1>Our Diary</h1>
+      <p data-i18n="setupIntro">A private place for two people to keep memories on this device.</p>
+      <div class="setup-grid">
+        <label><span data-i18n="yourName">Your name</span><input id="setup-a" required value="Yuna" autocomplete="off"></label>
+        <label><span data-i18n="partnerName">Partner name</span><input id="setup-b" required value="Minho" autocomplete="off"></label>
+        <label><span data-i18n="diaryName">Diary name</span><input id="setup-diary" required value="Our little universe" autocomplete="off"></label>
+        <label><span data-i18n="relationshipDate">Relationship date</span><input type="date" id="setup-date"></label>
+        <label><span data-i18n="language">Language</span><select id="setup-language"><option value="en">English</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option></select></label>
+        <label><span>Your PIN (optional)</span><input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="setup-pin-a" placeholder="4–8 digits" autocomplete="new-password"></label>
+        <label><span>Partner PIN (optional)</span><input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="setup-pin-b" placeholder="4–8 digits" autocomplete="new-password"></label>
+      </div>
+      <button class="primary wide" type="submit" data-i18n="startDiary">Start local diary</button>
+      <p class="privacy-note" data-i18n="localNotice">No account or internet is used. Everything remains in this browser until you export or erase it.</p>
+    </form>
+  </section>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar">
+      <button class="brand" data-view="home"><span>♡</span><b>Our Diary</b></button>
+      <nav class="nav" aria-label="Primary">
+        <button class="active" data-view="home"><i>⌂</i><span data-i18n="home">Home</span></button>
+        <button data-view="diary"><i>▤</i><span data-i18n="diary">Diary</span></button>
+        <button data-view="calendar"><i>□</i><span data-i18n="calendar">Calendar</span></button>
+        <button data-view="gallery"><i>◇</i><span data-i18n="gallery">Gallery</span></button>
+        <button data-view="settings"><i>⚙</i><span data-i18n="settings">Settings</span></button>
+      </nav>
+      <button class="primary create" data-add>＋ <span data-i18n="newMemory">New memory</span></button>
+      <div class="identity"><small data-i18n="writingAs">Writing as</small><select id="active-person"></select><span class="offline-dot"><i></i><span data-i18n="savedLocally">Saved locally</span></span></div>
+    </aside>
+
+    <main class="main">
+      <section data-page="home">
+        <header class="page-head"><div><span class="eyebrow" data-i18n="privateDiary">Private local diary</span><h1 id="home-greeting"></h1></div><div class="head-actions"><button class="soft" id="search-shortcut">⌕ <span data-i18n="search">Search</span></button><button class="soft" data-export-open>⇩ <span data-i18n="export">Export</span></button></div></header>
+        <article class="chapter" id="chapter-card">
+          <div><span class="chapter-month" id="chapter-month"></span><h2 id="chapter-title"></h2><p id="chapter-intro"></p><button class="days" id="relationship-counter"><b id="days-count">—</b> <span data-i18n="daysTogether">days together</span></button></div>
+          <div class="chapter-number" id="chapter-number"></div>
+          <button class="chapter-edit" id="edit-chapter" title="Customize month">✦</button>
+          <div class="chapter-nav"><button data-chapter-nav="prev" aria-label="Previous month">‹</button><button data-chapter-nav="today">This month</button><button data-chapter-nav="next" aria-label="Next month">›</button></div>
+        </article>
+        <div class="home-bar"><div class="segments" id="author-segments"><button class="active" data-author-filter="all" data-i18n="combined">Combined</button><button data-author-filter="mine" data-i18n="mine">Mine</button><button data-author-filter="partner" data-i18n="partner">Partner</button></div><button class="text-button" id="favorite-shortcut">♥ <span data-i18n="favorites">Favorites</span></button></div>
+        <div class="draft-strip hidden" id="draft-strip"></div>
+        <div class="entry-grid" id="home-entries"></div>
+      </section>
+
+      <section class="hidden" data-page="diary">
+        <header class="page-head"><div><span class="eyebrow" data-i18n="storyArchive">Story archive</span><h1 data-i18n="diary">Diary</h1></div><div class="head-actions"><button class="soft" data-view="gallery">◇ <span data-i18n="gallery">Gallery</span></button><button class="primary" data-add>＋ <span data-i18n="newMemory">New memory</span></button></div></header>
+        <div class="view-tabs"><button class="active" data-layout="cards" data-i18n="chapters">Chapters</button><button data-layout="timeline" data-i18n="timeline">Timeline</button></div>
+        <div class="year-library" id="year-library"></div>
+        <div class="filter-panel">
+          <select id="filter-year" aria-label="Year"><option value="all" data-i18n="allYears">All years</option></select>
+          <select id="filter-month" aria-label="Month"><option value="all" data-i18n="allMonths">All months</option></select>
+          <select id="filter-author" aria-label="Author"><option value="all" data-i18n="bothAuthors">Both authors</option><option value="mine" data-i18n="mine">Mine</option><option value="partner" data-i18n="partner">Partner</option></select>
+          <select id="filter-kind" aria-label="Type"><option value="all" data-i18n="allMemories">All memories</option><option value="favorite" data-i18n="favorites">Favorites</option><option value="photo" data-i18n="withPhotos">With photos</option><option value="text" data-i18n="textOnly">Text only</option><option value="draft" data-i18n="drafts">Drafts</option></select>
+          <select id="filter-mood" aria-label="Mood"><option value="all">All moods</option><option value="joyful">😊 Joyful</option><option value="loved">🥰 Loved</option><option value="peaceful">😌 Peaceful</option><option value="excited">🤩 Excited</option><option value="nostalgic">🥹 Nostalgic</option><option value="hard">🌧 Hard day</option></select>
+          <input id="filter-tag" type="search" placeholder="Filter tag">
+          <input id="filter-query" type="search" data-i18n-placeholder="searchMemories" placeholder="Search memories">
+        </div>
+        <div class="entry-grid" id="diary-entries"></div>
+      </section>
+
+      <section class="hidden" data-page="calendar">
+        <header class="page-head"><div><span class="eyebrow" data-i18n="browseDate">Browse by date</span><h1 data-i18n="calendar">Calendar</h1></div></header>
+        <div class="calendar-shell">
+          <div class="calendar-head"><div class="calendar-controls"><button data-calendar="prev" aria-label="Previous month">‹</button><h2 id="calendar-title"></h2><button data-calendar="next" aria-label="Next month">›</button><button class="today" data-calendar="today" data-i18n="today">Today</button></div><div class="legend"><span><i class="heart">♥</i> <span data-i18n="favorite">Favorite</span></span><span><i class="regular"></i> <span data-i18n="regular">Regular</span></span></div></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+      </section>
+
+      <section class="hidden" data-page="gallery">
+        <header class="page-head"><div><span class="eyebrow" data-i18n="photoMemories">Photo memories</span><h1 data-i18n="gallery">Gallery</h1></div><button class="soft" id="download-gallery">⇩ <span data-i18n="downloadPhotos">Download photos</span></button></header>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <section class="hidden" data-page="settings">
+        <header class="page-head"><div><span class="eyebrow" data-i18n="localControls">Local controls</span><h1 data-i18n="settings">Settings</h1></div></header>
+        <div class="settings-grid">
+          <article class="setting-card"><div class="setting-icon">♡</div><h3 data-i18n="relationship">Relationship</h3><label><span data-i18n="diaryName">Diary name</span><input id="setting-diary-name"></label><label><span data-i18n="relationshipDate">Relationship date</span><input type="date" id="setting-date"></label><p class="accent-text" id="relationship-summary"></p></article>
+          <article class="setting-card"><div class="setting-icon">文</div><h3 data-i18n="language">Language</h3><p data-i18n="languageHelp">Choose the interface language on this device.</p><select id="setting-language"><option value="en">English</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option></select></article>
+          <article class="setting-card"><div class="setting-icon">◐</div><h3 id="website-design-label">Website design</h3><p id="website-design-help">Change the overall website colors. Monthly and memory designs remain independent.</p><select id="setting-theme"><option value="rose">Rose paper</option><option value="botanical">Botanical green</option><option value="midnight">Midnight blue</option><option value="amber">Autumn amber</option><option value="lavender">Soft lavender</option><option value="mono">Minimal black & white</option></select></article>
+          <article class="setting-card"><div class="setting-icon">▰</div><h3 data-i18n="storage">Storage</h3><p id="storage-summary"></p><div class="storage-meter"><i id="storage-meter"></i></div><small data-i18n="storageHelp">Browser estimates may vary. Export regularly.</small></article>
+          <article class="setting-card"><div class="setting-icon">⇩</div><h3 data-i18n="backupRestore">Backup & restore</h3><p data-i18n="backupHelp">A complete backup includes entries, settings, and original photos.</p><div class="button-row"><button class="soft" data-export-open data-i18n="export">Export</button><button class="soft" id="import-button" data-i18n="importBackup">Import backup</button><input class="hidden" type="file" id="import-file" accept="application/json,.json"></div></article>
+          <article class="setting-card"><div class="setting-icon">♲</div><h3 data-i18n="trash">Trash</h3><p data-i18n="trashHelp">Deleted entries can be restored for 30 days.</p><button class="soft" id="open-trash"><span data-i18n="openTrash">Open trash</span> <b id="trash-count">0</b></button></article>
+          <article class="setting-card"><div class="setting-icon">⌁</div><h3>Profile PIN</h3><p>Require a local PIN before switching to <b id="pin-profile-name"></b>. This protects the UI only; it does not encrypt browser data.</p><label>Current PIN (if already set)<input type="password" inputmode="numeric" maxlength="8" id="current-pin" autocomplete="off"></label><label>New PIN (4–8 digits)<input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="new-pin" autocomplete="new-password"></label><div class="button-row"><button class="soft" id="save-pin">Set/change PIN</button><button class="soft" id="remove-pin">Remove PIN</button></div><small id="pin-status"></small></article>
+          <article class="setting-card danger-zone"><div class="setting-icon">!</div><h3 data-i18n="resetDiary">Reset diary</h3><p data-i18n="resetHelp">Permanently removes all local diary data from this browser.</p><button class="danger" id="reset-diary" data-i18n="eraseAll">Erase everything</button></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" data-view="home"><i>⌂</i><span data-i18n="home">Home</span></button>
+      <button data-view="diary"><i>▤</i><span data-i18n="diary">Diary</span></button>
+      <button class="mobile-create" data-add><i>＋</i><span data-i18n="new">New</span></button>
+      <button data-view="calendar"><i>□</i><span data-i18n="calendar">Calendar</span></button>
+      <button data-view="settings"><i>⚙</i><span data-i18n="settings">Settings</span></button>
+    </nav>
+  </div>
+
+  <dialog id="entry-dialog" class="dialog editor-dialog"><form id="entry-form">
+    <header><div><span class="eyebrow" id="editor-kicker"></span><h2 id="editor-title"></h2></div><button type="button" class="icon-button" data-close aria-label="Close">×</button></header>
+    <div class="dialog-body">
+      <input type="hidden" id="entry-id">
+      <label><span data-i18n="title">Title</span><input id="entry-title" required maxlength="120"></label>
+      <div class="two-col"><label><span data-i18n="memoryDate">Memory date</span><input type="date" id="entry-date" required></label><label><span data-i18n="timeOptional">Time (optional)</span><input type="time" id="entry-time"></label></div>
+      <label><span data-i18n="story">Story</span><textarea id="entry-story" rows="7" maxlength="20000"></textarea></label>
+      <div class="two-col"><label><span data-i18n="locationOptional">Location (optional)</span><input id="entry-location" maxlength="160" placeholder="Seoul Forest"></label><label><span data-i18n="moodOptional">Mood (optional)</span><select id="entry-mood"><option value="">—</option><option value="joyful">😊 Joyful</option><option value="loved">🥰 Loved</option><option value="peaceful">😌 Peaceful</option><option value="excited">🤩 Excited</option><option value="nostalgic">🥹 Nostalgic</option><option value="hard">🌧 Hard day</option></select></label></div>
+      <div class="two-col"><label><span id="memory-color-label">Memory color</span><select id="entry-theme"><option value="rose">Pink · Rose paper</option><option value="midnight">Blue · Midnight</option><option value="botanical">Green · Botanical</option><option value="amber">Orange · Autumn</option><option value="lavender">Purple · Lavender</option><option value="mono">Black &amp; white · Minimal</option></select></label><label><span id="memory-template-label">Memory template</span><select id="entry-layout"><option value="classic">Classic story</option><option value="editorial">Editorial split</option><option value="polaroid">Polaroid album</option><option value="letter">Love letter</option></select></label></div>
+      <div class="template-previews" id="template-previews" aria-label="Memory template previews"></div>
+      <label><span data-i18n="tagsOptional">Tags (comma separated)</span><input id="entry-tags" maxlength="240" placeholder="date night, travel"></label>
+      <label class="file-drop"><span>▧</span><b data-i18n="addPhotos">Add original photos</b><small data-i18n="multiPhotoHelp">You can choose several. They stay unchanged in this browser.</small><input type="file" id="entry-photos" accept="image/*" multiple></label>
+      <div class="photo-previews" id="photo-previews"></div>
+      <label class="check"><input type="checkbox" id="entry-favorite"><span>♥</span> <b data-i18n="favoriteMemory">Favorite memory</b></label>
+      <p class="autosave" id="autosave-status"></p>
+    </div>
+    <footer><button type="button" class="soft" data-close data-i18n="cancel">Cancel</button><button type="submit" class="soft" data-save-status="draft" data-i18n="saveDraft">Save draft</button><button type="submit" class="primary" data-save-status="published" data-i18n="publish">Publish</button></footer>
+  </form></dialog>
+
+  <dialog id="detail-dialog" class="dialog"><header><div><span class="eyebrow" id="detail-kicker"></span><h2 id="detail-title"></h2></div><button type="button" class="icon-button" data-close>×</button></header><div class="dialog-body detail-body" id="detail-body"></div><footer id="detail-actions"></footer></dialog>
+  <dialog id="day-dialog" class="dialog"><header><h2 id="day-title"></h2><button type="button" class="icon-button" data-close>×</button></header><div class="dialog-body"><div class="day-list" id="day-list"></div></div></dialog>
+  <dialog id="chapter-dialog" class="dialog"><form id="chapter-form"><header><h2 data-i18n="customizeMonth">Customize month</h2><button type="button" class="icon-button" data-close>×</button></header><div class="dialog-body"><label><span data-i18n="chapterTitle">Chapter title</span><input id="chapter-title-input" maxlength="100"></label><label><span data-i18n="shortIntro">Short introduction</span><textarea id="chapter-intro-input" rows="3" maxlength="300"></textarea></label><label><span data-i18n="theme">Theme</span><select id="chapter-theme"><option value="rose">Rose paper</option><option value="botanical">Botanical green</option><option value="midnight">Midnight blue</option><option value="amber">Autumn amber</option><option value="lavender">Soft lavender</option><option value="mono">Minimal black & white</option></select></label></div><footer><button type="button" class="soft" data-close data-i18n="cancel">Cancel</button><button class="primary" data-i18n="saveChanges">Save changes</button></footer></form></dialog>
+  <dialog id="export-dialog" class="dialog"><header><div><span class="eyebrow" data-i18n="portableMemories">Portable memories</span><h2 data-i18n="exportDiary">Export diary</h2></div><button type="button" class="icon-button" data-close>×</button></header><div class="dialog-body"><div class="export-scope"><label>Export scope<select id="export-scope"><option value="all">Entire diary</option><option value="month">Selected home month</option><option value="year">Selected diary year</option><option value="mine">Current author</option><option value="partner">Partner</option></select></label></div><div class="export-options"><button data-export="complete"><b>▣ <span data-i18n="completeBackup">Complete backup</span></b><small data-i18n="completeHelp">Restorable JSON with original photos</small></button><button data-export="entries"><b>≡ <span data-i18n="entriesOnly">Entries only</span></b><small data-i18n="entriesHelp">Readable Markdown without photos</small></button><button data-export="photos"><b>◇ <span data-i18n="picturesOnly">Pictures only</span></b><small data-i18n="picturesHelp">Download every original photo</small></button><button data-export="design"><b>✦ <span data-i18n="withDesign">With design</span></b><small data-i18n="designHelp">Print or save the current diary as PDF</small></button></div></div></dialog>
+  <dialog id="trash-dialog" class="dialog"><header><h2 data-i18n="trash">Trash</h2><button type="button" class="icon-button" data-close>×</button></header><div class="dialog-body"><div class="trash-list" id="trash-list"></div></div></dialog>
+  <dialog id="pin-dialog" class="dialog pin-dialog"><form id="pin-unlock-form"><header><div><span class="eyebrow">Local profile lock</span><h2 id="pin-dialog-title">Unlock profile</h2></div><button type="button" class="icon-button" data-pin-cancel>×</button></header><div class="dialog-body"><p id="pin-dialog-copy"></p><label>PIN<input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="pin-unlock-input" required autocomplete="off"></label><p class="pin-error hidden" id="pin-error">Incorrect PIN. Try again.</p></div><footer><button type="button" class="soft" data-pin-cancel>Cancel</button><button class="primary">Unlock</button></footer></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="v1.js"></script>
+</body>
+</html>
