@@ -300,6 +300,10 @@ Browser storage for a `file://` page is browser- and file-location-specific. Kee
 
 The installed PWA still stores entries and photographs in that device's browser storage. Installing the same URL on another device creates a separate empty local diary until a synchronized backend is added.
 
+There is no first-run form. A new browser creates a local default profile automatically
+and opens directly on the scrapbook cover. Diary name, relationship date, language,
+theme, and PIN options remain available in Settings.
+
 The scrapbook home can also include repository-managed media from `memories/YYYY/MM`.
 `month.txt` supplies the month's introduction and a text file matching a media
 basename supplies its caption. The build generates a static manifest and copies the

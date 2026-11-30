@@ -20,27 +20,7 @@
   <style>.setting-card .button-row{margin-top:16px}.setting-card .button-row+#pin-status{margin-top:14px}.setting-card #save-pin,.setting-card #remove-pin{min-height:42px}</style>
 </head>
 <body>
-  <section class="setup" id="setup">
-    <form class="setup-card" id="setup-form">
-      <span class="eyebrow" data-i18n="offlineEdition">Offline review edition</span>
-      <div class="brand-mark">♡</div>
-      <h1>Our Diary</h1>
-      <p data-i18n="setupIntro">A private place for two people to keep memories on this device.</p>
-      <div class="setup-grid">
-        <label><span data-i18n="yourName">Your name</span><input id="setup-a" required value="Yuna" autocomplete="off"></label>
-        <label><span data-i18n="partnerName">Partner name</span><input id="setup-b" required value="Minho" autocomplete="off"></label>
-        <label><span data-i18n="diaryName">Diary name</span><input id="setup-diary" required value="Our little universe" autocomplete="off"></label>
-        <label><span data-i18n="relationshipDate">Relationship date</span><input type="date" id="setup-date"></label>
-        <label><span data-i18n="language">Language</span><select id="setup-language"><option value="en">English</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option></select></label>
-        <label><span>Your PIN (optional)</span><input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="setup-pin-a" placeholder="4–8 digits" autocomplete="new-password"></label>
-        <label><span>Partner PIN (optional)</span><input type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" id="setup-pin-b" placeholder="4–8 digits" autocomplete="new-password"></label>
-      </div>
-      <button class="primary wide" type="submit" data-i18n="startDiary">Start local diary</button>
-      <p class="privacy-note" data-i18n="localNotice">No account or internet is used. Everything remains in this browser until you export or erase it.</p>
-    </form>
-  </section>
-
-  <div class="app hidden" id="app">
+  <div class="app" id="app">
     <aside class="sidebar">
       <button class="brand" data-view="home"><span>♡</span><b>Our Diary</b></button>
       <nav class="nav" aria-label="Primary">

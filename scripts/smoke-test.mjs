@@ -15,7 +15,6 @@ const [html, javascript, manifestText, serviceWorker] = await Promise.all([
 const manifest = JSON.parse(manifestText);
 
 const requiredIds = [
-  "setup-form",
   "app",
   "entry-form",
   "scrapbook-cover",
@@ -38,6 +37,7 @@ const requiredBehaviors = [
   "function renderScrapbookMonths",
   "function openScrapbookMonth",
   "function loadStaticScrapbook",
+  "function defaultProfile",
   "function exportComplete",
   "function prepareBackup",
   "function restoreBackup",
