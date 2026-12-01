@@ -48,19 +48,15 @@ async function buildMemories() {
         if (!type) continue;
         const basename = file.name.slice(0, -extension.length);
         const caption = (await readFile(path.join(monthDir, `${basename}.txt`), "utf8").catch(() => "")).trim();
-        const fullDate = basename.match(/^(\d{4})-(\d{2})-(\d{2})(?:[-_ ]|$)/);
-        const dayPrefix = basename.match(/^(\d{1,2})(?:[-_ ]|$)/);
+        const fullDate = basename.match(/^(\d{4})_(\d{2})_(\d{2})(?:_|$)/);
+        const dayPrefix = basename.match(/^(\d{1,2})(?:_|$)/);
         const parsedDay = fullDate && fullDate[1] === yearEntry.name && fullDate[2] === monthEntry.name
           ? Number(fullDate[3])
           : dayPrefix ? Number(dayPrefix[1]) : 1;
         const daysInMonth = new Date(Number(yearEntry.name), Number(monthEntry.name), 0).getDate();
         const day = parsedDay >= 1 && parsedDay <= daysInMonth ? parsedDay : 1;
-        const title = basename
-          .replace(/^(?:\d{4}-\d{2}-\d{2}|\d{1,2})[-_ ]*/, "")
-          .replace(/[-_]+/g, " ")
-          .trim() || `Memory ${day}`;
         const relative = path.posix.join("memories", yearEntry.name, monthEntry.name, file.name);
-        items.push({ name: file.name, type, url: relative, caption, day, title });
+        items.push({ name: file.name, type, url: relative, caption, day });
         mediaFiles.push({ source: path.join(monthDir, file.name), relative });
       }
       if (note || items.length) months[key] = { note, items };
