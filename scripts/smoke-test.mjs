@@ -27,7 +27,10 @@ const requiredIds = [
   "month-dialog",
   "date-grid",
   "all-media",
-  "day-memories"
+  "day-memories",
+  "media-detail-dialog",
+  "detail-media",
+  "detail-text"
 ];
 for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing required UI element #${id}`);
@@ -40,7 +43,8 @@ const requiredBehaviors = [
   "fetch(\"memories-manifest.json\")",
   "navigator.serviceWorker.register",
   "data-month=",
-  "data-day="
+  "data-day=",
+  "data-media-url="
 ];
 for (const marker of requiredBehaviors) {
   if (!html.includes(marker)) throw new Error(`Missing behavior marker: ${marker}`);
