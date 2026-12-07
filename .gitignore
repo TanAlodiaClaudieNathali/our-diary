@@ -3,4 +3,6 @@ dist/
 .git-data/
 .sites-checkout/
 *.log
+*.bundle
+local-backup/
 .DS_Store

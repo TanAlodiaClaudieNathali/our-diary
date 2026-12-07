@@ -304,10 +304,10 @@ There is no first-run form. A new browser creates a local default profile automa
 and opens directly on the scrapbook cover. Diary name, relationship date, language,
 theme, and PIN options remain available in Settings.
 
-The scrapbook home can also include repository-managed media from `memories/YYYY/MM`.
+The scrapbook home can also include repository-managed media from the flat `media/` directory.
 `month.txt` supplies the month's introduction and a text file matching a media
 basename supplies its caption. The build generates a static manifest and copies the
-media into the GitHub Pages package; detailed rules are in `memories/README.md`.
+media into the GitHub Pages package; detailed naming rules are in `media/README.md`.
 
 ### GitHub Pages hosting
 

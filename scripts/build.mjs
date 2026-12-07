@@ -7,7 +7,7 @@ const sourceDir = path.join(projectRoot, "source");
 const templatePath = path.join(sourceDir, "scrapbook-mock.html");
 const outputPath = path.join(sourceDir, "index.html");
 const distDir = path.join(projectRoot, "dist");
-const memoriesDir = path.join(projectRoot, "memories");
+const mediaDir = path.join(projectRoot, "media");
 const productionAssets = [
   "manifest.webmanifest",
   "service-worker.js",
@@ -29,38 +29,36 @@ const mediaTypes = new Map([
 async function buildMemories() {
   const months = {};
   const mediaFiles = [];
-  const years = await readdir(memoriesDir, { withFileTypes: true }).catch(() => []);
-  for (const yearEntry of years) {
-    if (!yearEntry.isDirectory() || !/^\d{4}$/.test(yearEntry.name)) continue;
-    const yearDir = path.join(memoriesDir, yearEntry.name);
-    const monthEntries = await readdir(yearDir, { withFileTypes: true });
-    for (const monthEntry of monthEntries) {
-      if (!monthEntry.isDirectory() || !/^(0[1-9]|1[0-2])$/.test(monthEntry.name)) continue;
-      const monthDir = path.join(yearDir, monthEntry.name);
-      const key = `${yearEntry.name}-${monthEntry.name}`;
-      const note = (await readFile(path.join(monthDir, "month.txt"), "utf8").catch(() => "")).trim();
-      const files = await readdir(monthDir, { withFileTypes: true });
-      const items = [];
-      for (const file of files) {
-        if (!file.isFile()) continue;
-        const extension = path.extname(file.name).toLowerCase();
-        const type = mediaTypes.get(extension);
-        if (!type) continue;
-        const basename = file.name.slice(0, -extension.length);
-        const caption = (await readFile(path.join(monthDir, `${basename}.txt`), "utf8").catch(() => "")).trim();
-        const fullDate = basename.match(/^(\d{4})_(\d{2})_(\d{2})(?:_|$)/);
-        const dayPrefix = basename.match(/^(\d{1,2})(?:_|$)/);
-        const parsedDay = fullDate && fullDate[1] === yearEntry.name && fullDate[2] === monthEntry.name
-          ? Number(fullDate[3])
-          : dayPrefix ? Number(dayPrefix[1]) : 1;
-        const daysInMonth = new Date(Number(yearEntry.name), Number(monthEntry.name), 0).getDate();
-        const day = parsedDay >= 1 && parsedDay <= daysInMonth ? parsedDay : 1;
-        const relative = path.posix.join("memories", yearEntry.name, monthEntry.name, file.name);
-        items.push({ name: file.name, type, url: relative, caption, day });
-        mediaFiles.push({ source: path.join(monthDir, file.name), relative });
-      }
-      if (note || items.length) months[key] = { note, items };
+  const files = await readdir(mediaDir, { withFileTypes: true }).catch(() => []);
+  for (const file of files) {
+    if (!file.isFile()) continue;
+    const extension = path.extname(file.name).toLowerCase();
+    const type = mediaTypes.get(extension);
+    if (!type) continue;
+    const basename = file.name.slice(0, -extension.length);
+    const dateMatch = basename.match(/^(\d{2})(0[1-9]|1[0-2])([0-2]\d|3[01])(?:_([1-9]\d*))?$/);
+    if (!dateMatch) {
+      console.warn(`Ignored media with invalid name: ${file.name}`);
+      continue;
     }
+    const year = 2000 + Number(dateMatch[1]);
+    const month = Number(dateMatch[2]);
+    const day = Number(dateMatch[3]);
+    const sequence = Number(dateMatch[4] || 0);
+    const date = new Date(year, month - 1, day);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+      console.warn(`Ignored media with invalid date: ${file.name}`);
+      continue;
+    }
+    const key = `${year}-${String(month).padStart(2, "0")}`;
+    const caption = (await readFile(path.join(mediaDir, `${basename}.txt`), "utf8").catch(() => "")).trim();
+    const relative = path.posix.join("media", file.name);
+    if (!months[key]) months[key] = { items: [] };
+    months[key].items.push({ name: file.name, type, url: relative, caption, day, sequence });
+    mediaFiles.push({ source: path.join(mediaDir, file.name), relative });
+  }
+  for (const month of Object.values(months)) {
+    month.items.sort((a, b) => a.day - b.day || a.sequence - b.sequence || a.name.localeCompare(b.name));
   }
   return {
     manifest: Buffer.from(JSON.stringify({ version: 1, months }, null, 2) + "\n"),
@@ -100,5 +98,5 @@ if (process.argv.includes("--check")) {
     await mkdir(path.dirname(destination), { recursive: true });
     await copyFile(media.source, destination);
   }));
-  console.log(`Built source/index.html and dist/ with ${memoryBuild.mediaFiles.length} scrapbook media file(s)`);
+  console.log(`Built source/index.html and dist/ with ${memoryBuild.mediaFiles.length} gallery media file(s)`);
 }
