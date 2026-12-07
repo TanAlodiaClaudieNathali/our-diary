@@ -51,10 +51,9 @@ async function buildMemories() {
       continue;
     }
     const key = `${year}-${String(month).padStart(2, "0")}`;
-    const caption = (await readFile(path.join(mediaDir, `${basename}.txt`), "utf8").catch(() => "")).trim();
     const relative = path.posix.join("media", file.name);
     if (!months[key]) months[key] = { items: [] };
-    months[key].items.push({ name: file.name, type, url: relative, caption, day, sequence });
+    months[key].items.push({ name: file.name, type, url: relative, day, sequence });
     mediaFiles.push({ source: path.join(mediaDir, file.name), relative });
   }
   for (const month of Object.values(months)) {

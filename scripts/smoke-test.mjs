@@ -29,8 +29,7 @@ const requiredIds = [
   "all-media",
   "day-memories",
   "media-detail-dialog",
-  "detail-media",
-  "detail-text"
+  "detail-media"
 ];
 for (const id of requiredIds) {
   if (!html.includes(`id="${id}"`)) throw new Error(`Missing required UI element #${id}`);
