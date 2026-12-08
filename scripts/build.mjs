@@ -25,14 +25,32 @@ const mediaTypes = new Map([
   [".m4v", "video/mp4"], [".mov", "video/quicktime"], [".mp4", "video/mp4"],
   [".webm", "video/webm"]
 ]);
+const audioTypes = new Map([
+  [".aac", "audio/aac"], [".m4a", "audio/mp4"], [".mp3", "audio/mpeg"],
+  [".mpeg", "audio/mpeg"], [".mpga", "audio/mpeg"], [".ogg", "audio/ogg"],
+  [".wav", "audio/wav"]
+]);
 
 async function buildMemories() {
   const months = {};
   const mediaFiles = [];
-  const files = await readdir(mediaDir, { withFileTypes: true }).catch(() => []);
+  let music = null;
+  const files = (await readdir(mediaDir, { withFileTypes: true }).catch(() => []))
+    .sort((a, b) => a.name.localeCompare(b.name));
   for (const file of files) {
     if (!file.isFile()) continue;
     const extension = path.extname(file.name).toLowerCase();
+    const audioType = audioTypes.get(extension);
+    if (audioType) {
+      if (music) {
+        console.warn(`Ignored additional background music: ${file.name}`);
+        continue;
+      }
+      const relative = path.posix.join("media", file.name);
+      music = { name: file.name, type: audioType, url: relative };
+      mediaFiles.push({ source: path.join(mediaDir, file.name), relative });
+      continue;
+    }
     const type = mediaTypes.get(extension);
     if (!type) continue;
     const basename = file.name.slice(0, -extension.length);
@@ -60,8 +78,10 @@ async function buildMemories() {
     month.items.sort((a, b) => a.day - b.day || a.sequence - b.sequence || a.name.localeCompare(b.name));
   }
   return {
-    manifest: Buffer.from(JSON.stringify({ version: 1, months }, null, 2) + "\n"),
-    mediaFiles
+    manifest: Buffer.from(JSON.stringify({ version: 2, months, music }, null, 2) + "\n"),
+    mediaFiles,
+    music,
+    galleryCount: Object.values(months).reduce((total, month) => total + month.items.length, 0)
   };
 }
 
@@ -97,5 +117,5 @@ if (process.argv.includes("--check")) {
     await mkdir(path.dirname(destination), { recursive: true });
     await copyFile(media.source, destination);
   }));
-  console.log(`Built source/index.html and dist/ with ${memoryBuild.mediaFiles.length} gallery media file(s)`);
+  console.log(`Built source/index.html and dist/ with ${memoryBuild.galleryCount} gallery media file(s)${memoryBuild.music ? " and background music" : ""}`);
 }
