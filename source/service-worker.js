@@ -1,4 +1,4 @@
-const CACHE_NAME = "our-gallery-scrapbook-shell-v15";
+const CACHE_NAME = "our-gallery-scrapbook-shell-v16";
 const APP_SHELL = [
   "./",
   "./index.html",

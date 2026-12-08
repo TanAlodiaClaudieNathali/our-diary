@@ -24,6 +24,11 @@ Supported images: AVIF, GIF, JPEG, PNG, and WebP.
 
 Supported videos: M4V, MOV, MP4, and WebM.
 
+One audio file in this directory becomes looping background music. Its filename does
+not need a date. MPEG (`.mpeg`, `.mp3`, `.mpga`), AAC, M4A, OGG, and WAV are
+supported. If several audio files exist, only the first filename alphabetically is
+used. Audio is not counted as gallery media.
+
 Run `npm test` after changing files. The build validates each date, copies valid
 media into `dist/media/`, and generates the calendar manifest for GitHub Pages.
 
